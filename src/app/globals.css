@@ -1,0 +1,413 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: "Cormorant Garamond";
+  --font-sans: "Inter";
+
+  /* Identity metals. Every gold accent on the site comes from these tokens so
+     borders, rules and foil never drift into different shades. */
+  --gold: #b8894d;
+  --gold-bright: #d2b07b;
+  --gold-deep: #8f6432;
+  --gold-rule: rgba(184, 137, 77, 0.32);
+
+  /* Vertical rhythm. One scale for every section keeps the page cadence
+     consistent instead of stacking unrelated py-16 / py-20 / py-24 values. */
+  --section-py: clamp(3rem, 4.4vw, 5rem);
+  --section-gap: clamp(2rem, 3vw, 3rem);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory-100 text-espresso-800 font-sans antialiased;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+::selection {
+  background: #b8894d;
+  color: #140b06;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-serif;
+  font-weight: 400;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* ---------------------------------- layout --------------------------------- */
+
+.container-x {
+  @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+}
+
+.container-wide {
+  @apply mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12;
+}
+
+.section-y {
+  padding-block: var(--section-py);
+}
+
+/* Hero rhythm uses the same three sizes everywhere, so page headers do not
+   jump between py-12 and py-32 depending on the file. */
+.hero-pad-sm {
+  padding-block: clamp(2.5rem, 3.2vw, 3.5rem);
+}
+
+.hero-pad-md {
+  padding-block: clamp(3.25rem, 4.2vw, 4.5rem);
+}
+
+.hero-pad-lg {
+  padding-block: clamp(4rem, 5.4vw, 5.75rem);
+}
+
+/* ----------------------------------- type ---------------------------------- */
+
+.eyebrow {
+  @apply text-[11.5px] font-semibold uppercase tracking-[0.24em] text-bronze-700;
+}
+
+.eyebrow-light {
+  @apply text-[11.5px] font-semibold uppercase tracking-[0.24em] text-bronze-300;
+}
+
+.display {
+  @apply font-serif font-normal leading-[0.95] tracking-[-0.01em];
+}
+
+.display-italic {
+  @apply font-serif font-normal italic leading-[1.02];
+}
+
+.lead {
+  @apply text-[17px] leading-[1.75] text-espresso-700 sm:text-[19px];
+}
+
+.lead-light {
+  @apply text-[17px] leading-[1.75] text-ivory-200 sm:text-[19px];
+}
+
+.serif-num {
+  @apply font-serif text-bronze-500;
+  font-variant-numeric: lining-nums;
+}
+
+/* --------------------------------- surfaces -------------------------------- */
+
+.hairline {
+  @apply h-px w-full bg-bronze-500/25;
+}
+
+.hairline-light {
+  @apply h-px w-full bg-ivory-100/15;
+}
+
+.card {
+  @apply relative rounded-sm border border-espresso-900/10 bg-ivory-50 shadow-[0_18px_40px_-32px_rgba(20,11,6,0.45)];
+}
+
+/* A single gold hairline marks every card as part of the same family. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-rule), transparent);
+  pointer-events: none;
+}
+
+/* Editorial gold treatments used for crests, figures and foil headings. */
+.gold-foil {
+  background-image: linear-gradient(100deg, var(--gold-deep) 0%, var(--gold-bright) 38%, var(--gold) 62%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Admin surfaces share the public paper tone plus a restrained gold edge. */
+.admin-surface {
+  @apply border border-espresso-900/10 bg-ivory-50;
+  box-shadow: 0 1px 0 rgba(184, 137, 77, 0.18), 0 20px 44px -40px rgba(20, 11, 6, 0.55);
+}
+
+.card-dark {
+  @apply rounded-sm border border-ivory-100/10 bg-espresso-800;
+}
+
+.tag {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-bronze-500/40 bg-bronze-500/[0.09] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-bronze-700;
+}
+
+.tag-light {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-ivory-100/25 bg-ivory-100/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ivory-100;
+}
+
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.photo {
+  @apply h-full w-full object-cover;
+}
+
+/* --------------------------------- controls -------------------------------- */
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-none border border-transparent px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-sm {
+  @apply px-4 py-2.5 text-[11px] tracking-[0.12em];
+}
+
+.btn-lg {
+  @apply px-8 py-4 text-[12.5px];
+}
+
+.btn-primary {
+  @apply btn bg-bronze-500 text-espresso-950 hover:bg-bronze-400;
+}
+
+.btn-dark {
+  @apply btn bg-espresso-800 text-ivory-100 hover:bg-espresso-700;
+}
+
+.btn-outline {
+  @apply btn border-espresso-800/25 bg-transparent text-espresso-800 hover:border-espresso-800 hover:bg-espresso-800 hover:text-ivory-100;
+}
+
+.btn-outline-light {
+  @apply btn border-ivory-100/30 bg-transparent text-ivory-100 hover:border-ivory-100 hover:bg-ivory-100 hover:text-espresso-900;
+}
+
+.btn-ghost {
+  @apply btn bg-transparent px-0 text-espresso-800 hover:text-bronze-600;
+}
+
+.link-underline {
+  @apply relative inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-espresso-900 transition-colors hover:text-bronze-700;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(0.4);
+}
+
+.field {
+  @apply w-full rounded-none border border-espresso-900/20 bg-ivory-50 px-4 py-3 text-[15px] text-espresso-800 outline-none transition-colors placeholder:text-espresso-600/60 focus:border-bronze-500;
+}
+
+.field-dark {
+  @apply w-full rounded-none border border-ivory-100/20 bg-espresso-800 px-4 py-3 text-[15px] text-ivory-100 outline-none transition-colors placeholder:text-ivory-300/60 focus:border-bronze-400;
+}
+
+.label {
+  @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-espresso-700;
+}
+
+.label-dark {
+  @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ivory-200;
+}
+
+select.field,
+select.field-dark {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B8894D' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+
+.checkbox {
+  @apply h-4 w-4 rounded-none border-espresso-900/30 text-bronze-500 focus:ring-bronze-500;
+}
+
+/* ---------------------------------- prose ---------------------------------- */
+
+.prose-444 {
+  @apply text-[17px] leading-[1.8] text-espresso-700;
+}
+
+.prose-444 p {
+  @apply mb-5;
+}
+
+.prose-444 h2 {
+  @apply mb-4 mt-12 text-3xl text-espresso-800 sm:text-4xl;
+}
+
+.prose-444 h3 {
+  @apply mb-3 mt-9 text-2xl text-espresso-800;
+}
+
+.prose-444 blockquote {
+  @apply my-10 border-l border-bronze-500 pl-6 font-serif text-2xl leading-snug italic text-espresso-700;
+}
+
+.prose-444 ul {
+  @apply mb-6 list-disc space-y-2 pl-5 marker:text-bronze-500;
+}
+
+.prose-444 strong {
+  @apply font-semibold text-espresso-800;
+}
+
+/* --------------------------------- helpers --------------------------------- */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-bronze-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100;
+}
+
+.ornament {
+  @apply flex items-center justify-center gap-4 text-bronze-500;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  @apply h-px w-12 bg-bronze-500/40;
+}
+
+/* -------------------------------- animations ------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-slow-spin,
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* -------------------------------- scrollbar -------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efe6d3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8894d;
+  border: 3px solid #efe6d3;
+}
+
+/* ------------------------------- range input ------------------------------- */
+
+input[type="range"] {
+  accent-color: #b8894d;
+}
+
+/* ---------------------------- legibility floor ----------------------------- */
+/* The editorial UI uses many arbitrary micro sizes. These unlayered rules sit
+   above Tailwind's utilities layer and lift the smallest labels to a readable
+   floor, so no caption drops to 7-8 px on screen. */
+
+.text-\[7px\] {
+  font-size: 9.5px;
+}
+
+.text-\[8px\] {
+  font-size: 10px;
+}
+
+.text-\[9px\] {
+  font-size: 10.5px;
+}
+
+.text-\[10px\] {
+  font-size: 11.5px;
+}
+
+.text-\[11px\] {
+  font-size: 12.5px;
+}
+
+/* Wide tracking erodes small caps: cap it at a legible value. */
+.tracking-mega {
+  letter-spacing: 0.24em;
+}
